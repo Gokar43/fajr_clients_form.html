@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نموذج عملاء فجر الإسلام</title>
+  <style>
+    :root{
+      --accent:#e91e63;
+      --muted:#666;
+      --bg:#fff;
+      --card:#fff;
+      --surface:#f7f7f9;
+      --radius:12px;
+    }
+    *{box-sizing:border-box;font-family: "Segoe UI", Tahoma, Arial, "Noto Kufi Arabic", sans-serif}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#fff 0%, #fff 60%, #f3f6fb 100%);
+      padding:24px;
+      color:#111;
+    }
+    header{
+      max-width:900px;
+      margin:0 auto 18px;
+      text-align:center;
+    }
+    .brand{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    }
+    h1{margin:0; font-size:24px; color:var(--accent)}
+    p.lead{margin:6px 0 0; color:var(--muted); font-size:16px}
+    main{max-width:900px;margin:18px auto}
+    form{
+      display:grid;
+      gap:12px;
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.04);
+    }
+    label{display:block; font-weight:600; margin-bottom:6px}
+    .row{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], textarea, select {
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #e0e0e5;
+      font-size:15px;
+      background:var(--surface);
+    }
+    textarea{min-height:90px; resize:vertical}
+    .full{grid-column:1/-1}
+    .actions{display:flex; gap:8px; justify-content:flex-start; align-items:center; flex-wrap:wrap}
+    button{
+      padding:10px 14px; border-radius:10px; border:0; cursor:pointer; font-weight:600;
+    }
+    .btn-primary{background:var(--accent); color:#fff}
+    .note{color:var(--muted); font-size:13px}
+    .stars{display:flex; gap:6px; align-items:center}
+    .star{font-size:26px; cursor:pointer; user-select:none}
+    .star.filled{color:gold}
+    .submissions{margin-top:18px;background:#fff;padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    table{width:100%; border-collapse:collapse; font-size:14px}
+    th,td{padding:8px;border-bottom:1px solid #f0f0f2; text-align:right}
+    th{background:#fafafa; font-weight:700}
+    .muted{color:#777;font-size:13px}
+    @media(max-width:700px){
+      .row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>نموذج عملاء فجر الإسلام</h1>
+      <p class="lead">سعداء بخدمتكم</p>
+    </div>
+  </header>
+
+  <main>
+    <form id="clientForm" autocomplete="off">
+      <div class="row">
+        <div>
+          <label for="name">اسم العميل</label>
+          <input id="name" name="name" type="text" placeholder="اكتب اسم العميل" required />
+        </div>
+        <div>
+          <label for="phone">رقم العميل</label>
+          <input id="phone" name="phone" type="tel" placeholder="مثال: 011xxxxxxxx" pattern="[0-9+\-\s]{6,}" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="address">عنوان العميل</label>
+          <input id="address" name="address" type="text" placeholder="العنوان / المدينة / الحي" />
+        </div>
+        <div>
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" />
+        </div>
+      </div>
+
+      <div>
+        <label for="service">ما هي الصيانة التي تمت في الموبايل</label>
+        <textarea id="service" name="service" placeholder="اكتب تفاصيل الصيانة"></textarea>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="source">طريقة معرفتك بمركز فجر الإسلام</label>
+          <select id="source" name="source">
+            <option value="">اختر</option>
+            <option>جوجل / بحث</option>
+            <option>فيسبوك / انستجرام</option>
+            <option>واتساب / رسالة</option>
+            <option>من شخص/معارف</option>
+            <option>لافتة/إعلان خارجي</option>
+            <option>آخر</option>
+          </select>
+        </div>
+
+        <div>
+          <label>التقييم (من 5 نجوم)</label>
+          <div class="stars" id="stars">
+            <span class="star" data-value="1">☆</span>
+            <span class="star" data-value="2">☆</span>
+            <span class="star" data-value="3">☆</span>
+            <span class="star" data-value="4">☆</span>
+            <span class="star" data-value="5">☆</span>
+          </div>
+          <input type="hidden" id="rating" name="rating" value="0" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="date">تاريخ الصيانة</label>
+          <input id="date" name="date" type="date" />
+        </div>
+
+        <div>
+          <label for="visits">عدد مرات زيارتك للمركز</label>
+          <input id="visits" name="visits" type="number" min="0" step="1" value="0" />
+        </div>
+      </div>
+
+      <div class="full actions">
+        <button type="submit" class="btn-primary">إرسال وحفظ</button>
+      </div>
+    </form>
+
+    <section class="submissions" id="submissionsSection" style="display:none">
+      <h3>قائمة المدخلات</h3>
+      <div id="count" class="muted"></div>
+      <div style="overflow:auto; max-height:360px; margin-top:8px">
+        <table id="submissionsTable">
+          <thead>
+            <tr>
+              <th>الاسم</th><th>الهاتف</th><th>البريد</th><th>العنوان</th><th>الخدمة</th><th>مصدر المعرفة</th><th>تقييم</th><th>التاريخ</th><th>زيارات</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('clientForm');
+    const stars = document.getElementById('stars');
+    const ratingInput = document.getElementById('rating');
+    const submissionsKey = 'fajr_clients_v1';
+    const submissionsSection = document.getElementById('submissionsSection');
+    const submissionsTableBody = document.querySelector('#submissionsTable tbody');
+    const countLabel = document.getElementById('count');
+
+    let currentRating = 0;
+    function updateStars(r){
+      currentRating = r;
+      ratingInput.value = r;
+      Array.from(stars.children).forEach(s=>{
+        const v = Number(s.dataset.value);
+        s.textContent = v <= r ? '★' : '☆';
+        s.classList.toggle('filled', v <= r);
+      });
+    }
+    stars.addEventListener('click', (e)=>{
+      const s = e.target.closest('.star');
+      if(!s) return;
+      const v = Number(s.dataset.value);
+      if(v === currentRating) updateStars(0); else updateStars(v);
+    });
+    stars.addEventListener('mouseover', (e)=>{
+      const s = e.target.closest('.star');
+      if(!s) return;
+      const v = Number(s.dataset.value);
+      Array.from(stars.children).forEach(ch=>{
+        const cv = Number(ch.dataset.value);
+        ch.textContent = cv <= v ? '★' : '☆';
+      });
+    });
+    stars.addEventListener('mouseout', ()=> updateStars(currentRating) );
+
+    function loadSubmissions(){
+      const raw = localStorage.getItem(submissionsKey);
+      return raw ? JSON.parse(raw) : [];
+    }
+    function saveSubmission(entry){
+      const arr = loadSubmissions();
+      arr.unshift(entry);
+      localStorage.setItem(submissionsKey, JSON.stringify(arr));
+      renderSubmissions();
+    }
+    function renderSubmissions(){
+      const arr = loadSubmissions();
+      submissionsTableBody.innerHTML = '';
+      if(arr.length === 0){
+        submissionsSection.style.display = 'none';
+        return;
+      }
+      submissionsSection.style.display = 'block';
+      countLabel.textContent = 'عدد المدخلات: ' + arr.length;
+      arr.forEach(item=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.phone}</td>
+          <td>${item.email}</td>
+          <td>${item.address}</td>
+          <td>${item.service}</td>
+          <td>${item.source}</td>
+          <td style="text-align:center">${item.rating || 0} / 5</td>
+          <td>${item.date}</td>
+          <td style="text-align:center">${item.visits}</td>
+        `;
+        submissionsTableBody.appendChild(tr);
+      });
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const entry = {
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        email: form.email.value.trim(),
+        address: form.address.value.trim(),
+        service: form.service.value.trim(),
+        source: form.source.value,
+        rating: Number(form.rating.value) || 0,
+        date: form.date.value || '',
+        visits: Number(form.visits.value) || 0
+      };
+      if(!entry.name || !entry.phone){
+        alert('من فضلك أدخل اسم العميل ورقم الهاتف');
+        return;
+      }
+
+      const whatsappMessage = 
+        `طلب جديد من نموذج عملاء فجر الإسلام:\n` +
+        `الاسم: ${entry.name}\n` +
+        `رقم العميل: ${entry.phone}\n` +
+        `البريد الإلكتروني: ${entry.email}\n` +
+        `العنوان: ${entry.address}\n` +
+        `الصيانة التي تمت: ${entry.service}\n` +
+        `طريقة المعرفة: ${entry.source}\n` +
+        `التقييم: ${entry.rating} / 5\n` +
+        `تاريخ الصيانة: ${entry.date}\n` +
+        `عدد الزيارات: ${entry.visits}`;
+
+      const encodedMessage = encodeURIComponent(whatsappMessage);
+      const whatsappNumber = "201100070768";
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      window.open(whatsappUrl, "_blank");
+
+      saveSubmission(entry);
+      form.reset();
+      updateStars(0);
+      alert('تم حفظ البيانات ✅');
+    });
+
+    renderSubmissions();
+  </script>
+</body>
+</html>
